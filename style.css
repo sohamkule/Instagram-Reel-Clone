@@ -1,0 +1,214 @@
+@font-face {
+    font-family: "Gilroy";
+    src: url("../Gilroy-Black.ttf");
+}
+
+@keyframes heartPop {
+    0%{
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+
+    50%{
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.6);
+    }
+
+    100%{
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    color: white;
+    box-sizing: border-box;
+    font-family: "Gilroy";
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    background-color: black;
+}
+
+main {
+    height: 100%;
+    width: 100%;
+    background: #696565;
+    background: linear-gradient(136deg, rgb(59, 56, 57) 19%, rgb(33, 32, 33) 34%, rgba(46, 43, 46, 1) 48%, rgba(46, 43, 46, 1) 69%, rgb(33, 33, 34) 83%);
+    padding: 20px;
+    overflow: auto;
+
+}
+
+main::-webkit-scrollbar{
+    display: none;
+}
+
+section {
+    height: 100%;
+    width: 350px;
+    background-color: black;
+    border-radius: 10px;
+    margin: auto;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+}
+
+section::-webkit-scrollbar{
+    display: none;
+}
+
+.all-reels {
+    height: 100%;
+    border-radius: 10px;
+    width: 100%;
+
+}
+
+
+
+.reel {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    scroll-snap-align: start;
+
+}
+
+.reel video {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.reel .bottom {
+    padding: 30px 20px;
+    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.479));
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    border-radius: 10px;
+}
+
+.bottom .user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.bottom .user img {
+    height: 25px;
+    width: 25px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.bottom .user h4 {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.bottom .user button {
+    background-color: transparent;
+    padding: 2px 4px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 2px;
+    border: 1px solid white;
+}
+
+.bottom>h3 {
+    font-weight: 500;
+    font-size: 20px;
+}
+
+.right {
+    width: 40px;
+    align-items: center;
+    position: absolute;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+    right: 0;
+    bottom: 10%;
+    border-radius: 10px;
+}
+
+.right i {
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.right h4 {
+    cursor: pointer;
+}
+
+.right h6 {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.right>div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+}
+
+.love{
+    color: red;
+}
+
+.right>div h4{
+    pointer-events: none;
+}
+
+.right>div h6{
+    pointer-events: none;
+}
+
+.heart-animation{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%,-50%);
+
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+}
+
+.heart-animation i{
+    font-size: 80px;
+
+    background: linear-gradient(
+        45deg,
+        #ff1744,
+        #ff4081,
+        #ff80ab
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.show-heart{
+    animation: heartPop ease 1s;
+}
